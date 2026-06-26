@@ -1,0 +1,77 @@
+{
+  "settings": {
+    "seller": {
+      "name": "MARUT ENTERPRISE",
+      "brand": "",
+      "addressLines": "11/a, F.F., B. Jadav Chambers,\nNr Income Tax Office, Ahmedabad, Ahmedabad",
+      "gstin": "24AAJPU2978E1ZD",
+      "stateName": "Gujarat",
+      "stateCode": "24",
+      "declaration": "We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct."
+    },
+    "bank": {
+      "holder": "MARUT ENTERPRISE",
+      "bankName": "SOUTH INDIAN BANK",
+      "accountNo": "0179 0730 0001 0891",
+      "ifsc": "SIBL0000179",
+      "branch": "ASHRAM ROAD"
+    },
+    "upi": {
+      "id": "",
+      "payeeName": "MARUT ENTERPRISE"
+    },
+    "nextInvoiceNumber": 6,
+    "invoicePadding": 2
+  },
+  "invoice": {
+    "meta": {
+      "invoiceNo": "05",
+      "invoiceDate": "2026-06-26",
+      "modeOfPayment": "",
+      "deliveryNote": "",
+      "referenceNo": "",
+      "buyersOrderNo": "",
+      "buyersOrderDate": "",
+      "dispatchDocNo": "",
+      "dispatchedThrough": "",
+      "destination": "",
+      "ewayBillNo": ""
+    },
+    "taxMode": "intra",
+    "gstRate": 5,
+    "consigneeSameAsBuyer": true,
+    "buyer": {
+      "name": "MEHTA SALES",
+      "addressLines": "",
+      "gstin": "24AIIPM2035M1Z8",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "consignee": {
+      "name": "",
+      "addressLines": "",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "items": [
+      {
+        "id": "item-mehta-05",
+        "description": "E BIKE SPARK",
+        "hsn": "87119091",
+        "quantity": 1,
+        "rate": 55500,
+        "per": "pcs",
+        "chassisNo": "LUH9WK033S1000914",
+        "motorNo": "72V1000W2508040941",
+        "controllerNo": "218",
+        "batteryNo": "S12025W312011231",
+        "chargerNo": "Y05J/831",
+        "batterySpec": "48V 27 AH",
+        "chargerSpec": "10AMP CHARGER",
+        "warranty": "MOTOR WARRANTY-1 YEAR\nCONTROLLER WARRANTY-1 YEAR\nBATTERY -2+1 YEAR AS PER ONE WARRANTY\nCHARGER-1 YEAR\nWATER DAMAGE DOES NOT COVER WARRANTY"
+      }
+    ],
+    "notes": ""
+  }
+}
