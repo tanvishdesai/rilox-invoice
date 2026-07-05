@@ -12,9 +12,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
 const PASSWORD = process.env.APP_PASSWORD || "rilox123";
+const SEED_FILE =
+  process.env.SEED_FILE || join(__dirname, "seed-mehta-invoice-05.json");
 const OUTPUT = process.env.OUTPUT || join(ROOT, "invoice-05-mehta-sales.pdf");
 
-const seed = JSON.parse(readFileSync(join(__dirname, "seed-mehta-invoice-05.json"), "utf8"));
+const seed = JSON.parse(readFileSync(SEED_FILE, "utf8"));
 
 const savedInvoice = {
   ...seed.invoice,

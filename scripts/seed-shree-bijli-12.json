@@ -1,0 +1,77 @@
+{
+  "settings": {
+    "seller": {
+      "name": "SHREE ENTERPRISE",
+      "brand": "",
+      "addressLines": "First Floor, Shop No. 9, Royal Complex,\nSarkhej Bavla Road, Sanathal,\nAhmedabad, Gujarat - 382210",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24",
+      "declaration": "We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct."
+    },
+    "bank": {
+      "holder": "",
+      "bankName": "",
+      "accountNo": "",
+      "ifsc": "",
+      "branch": ""
+    },
+    "upi": {
+      "id": "",
+      "payeeName": "SHREE ENTERPRISE"
+    },
+    "nextInvoiceNumber": 2,
+    "invoicePadding": 2
+  },
+  "invoice": {
+    "meta": {
+      "invoiceNo": "01",
+      "invoiceDate": "2026-07-05",
+      "modeOfPayment": "Cash",
+      "deliveryNote": "",
+      "referenceNo": "",
+      "buyersOrderNo": "",
+      "buyersOrderDate": "",
+      "dispatchDocNo": "",
+      "dispatchedThrough": "",
+      "destination": "",
+      "ewayBillNo": ""
+    },
+    "taxMode": "intra",
+    "gstRate": 5,
+    "consigneeSameAsBuyer": true,
+    "buyer": {
+      "name": "",
+      "addressLines": "",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "consignee": {
+      "name": "",
+      "addressLines": "",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "items": [
+      {
+        "id": "item-bijli-12",
+        "description": "BIJLI 12''",
+        "hsn": "87119091",
+        "quantity": 1,
+        "rate": 4761.9,
+        "per": "pcs",
+        "chassisNo": "",
+        "motorNo": "",
+        "controllerNo": "",
+        "batteryNo": "",
+        "chargerNo": "",
+        "batterySpec": "",
+        "chargerSpec": "",
+        "warranty": ""
+      }
+    ],
+    "notes": ""
+  }
+}
