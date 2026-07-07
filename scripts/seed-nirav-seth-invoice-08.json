@@ -1,0 +1,77 @@
+{
+  "settings": {
+    "seller": {
+      "name": "MARUT ENTERPRISE",
+      "brand": "RILOX EV",
+      "addressLines": "Shop No. 2, Bhavan Chamber,\nNr. Zaveri Vad Bus Stop, Relief Road,\nAhmedabad, Gujarat - 380001",
+      "gstin": "24AAJPU2978E1ZD",
+      "stateName": "Gujarat",
+      "stateCode": "24",
+      "declaration": "We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct."
+    },
+    "bank": {
+      "holder": "MARUT ENTERPRISE",
+      "bankName": "South Indian Bank",
+      "accountNo": "0179073000010891",
+      "ifsc": "SIBL0000179",
+      "branch": "Ashram Road"
+    },
+    "upi": {
+      "id": "",
+      "payeeName": "MARUT ENTERPRISE"
+    },
+    "nextInvoiceNumber": 9,
+    "invoicePadding": 2
+  },
+  "invoice": {
+    "meta": {
+      "invoiceNo": "08",
+      "invoiceDate": "2026-07-04",
+      "modeOfPayment": "",
+      "deliveryNote": "",
+      "referenceNo": "",
+      "buyersOrderNo": "",
+      "buyersOrderDate": "",
+      "dispatchDocNo": "",
+      "dispatchedThrough": "",
+      "destination": "",
+      "ewayBillNo": ""
+    },
+    "taxMode": "intra",
+    "gstRate": 5,
+    "consigneeSameAsBuyer": true,
+    "buyer": {
+      "name": "Nirav Seth",
+      "addressLines": "A2 Chintamani Bungalow, Government Housing Society,\nOpp. Kovvalam Restaurant, Near Samruddh Dairy,\nNavrangpura, Ahmedabad, Gujarat",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "consignee": {
+      "name": "",
+      "addressLines": "",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "items": [
+      {
+        "id": "item-nirav-08",
+        "description": "E BIKE SPARK",
+        "hsn": "87119091",
+        "quantity": 1,
+        "rate": 66666.67,
+        "per": "pcs",
+        "chassisNo": "LUH9WK037R10004511",
+        "motorNo": "RLXEVZSMTBB2509110",
+        "controllerNo": "RLXEVZSMTBC2509014",
+        "batteryNo": "NE057028N251000279",
+        "chargerNo": "Y11K/163",
+        "batterySpec": "60V 30 AH",
+        "chargerSpec": "10 AMP CHARGER",
+        "warranty": "MOTOR WARRANTY - 1 YEAR\nCONTROLLER WARRANTY - 1 YEAR\nBATTERY - 2+1 YEAR AS PER ONE WARRANTY\nCHARGER - 1 YEAR\nWATER DAMAGE DOES NOT COVER WARRANTY"
+      }
+    ],
+    "notes": ""
+  }
+}

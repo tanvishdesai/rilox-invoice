@@ -1,35 +1,68 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { AppSettings, Invoice } from "@/lib/types";
 import { newInvoice } from "@/lib/defaults";
-import { loadSettings, saveSettings, saveInvoiceRecord } from "@/lib/storage";
 import { computeTotals } from "@/lib/gst";
 import { formatINR } from "@/lib/numberToWords";
 import { InvoiceForm } from "@/components/InvoiceForm";
 import { InvoicePreview } from "@/components/InvoicePreview";
 import { SettingsPanel } from "@/components/SettingsPanel";
+import { useQuery, useMutation } from "convex/react";
+import { api } from "../../convex/_generated/api";
+import type { Id } from "../../convex/_generated/dataModel";
 
-export default function HomePage() {
+function MainApp() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const editId = searchParams.get("edit") as Id<"invoices"> | null;
+
+  const convexSettings = useQuery(api.settings.getSettings);
+  const saveSettingsMutation = useMutation(api.settings.saveSettings);
+
+  const convexInvoice = useQuery(api.invoices.getInvoice, editId ? { id: editId } : "skip");
+  const saveInvoiceMutation = useMutation(api.invoices.saveInvoice);
+  const updateInvoiceMutation = useMutation(api.invoices.updateInvoice);
+
   const [mounted, setMounted] = useState(false);
   const [settings, setSettings] = useState<AppSettings | null>(null);
-  const [invoice, setInvoice] = useState<Invoice | null>(null);
+  const [invoice, setInvoice] = useState<any>(null);
   const [showSettings, setShowSettings] = useState(false);
   const [toast, setToast] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
-    const s = loadSettings();
-    setSettings(s);
-    setInvoice(newInvoice(s));
-    setMounted(true);
-  }, []);
+    if (convexSettings !== undefined && !settings) {
+      if (convexSettings) {
+        setSettings(convexSettings as AppSettings);
+      } else {
+        // Fallback to default settings if none in DB
+        import("@/lib/defaults").then(({ DEFAULT_SETTINGS }) => setSettings(DEFAULT_SETTINGS));
+      }
+    }
+  }, [convexSettings, settings]);
+
+  useEffect(() => {
+    if (settings && !invoice) {
+      if (editId) {
+        if (convexInvoice) {
+          setInvoice(convexInvoice);
+          setIsEditing(true);
+          setMounted(true);
+        }
+      } else {
+        setInvoice(newInvoice(settings));
+        setIsEditing(false);
+        setMounted(true);
+      }
+    }
+  }, [settings, invoice, editId, convexInvoice]);
 
   function updateSettings(s: AppSettings) {
     setSettings(s);
-    saveSettings(s);
+    saveSettingsMutation({ settings: s });
   }
 
   function showToast(msg: string) {
@@ -41,29 +74,47 @@ export default function HomePage() {
     window.print();
   }
 
-  function handleSave() {
+  async function handleSave() {
     if (!invoice || !settings) return;
-    if (!invoice.buyer.name.trim()) {
+    if (!invoice.buyer?.name?.trim()) {
       showToast("Enter the buyer name before saving.");
       return;
     }
-    saveInvoiceRecord({ ...invoice, createdAt: Date.now() });
-    const nextNum = settings.nextInvoiceNumber + 1;
-    const nextSettings = { ...settings, nextInvoiceNumber: nextNum };
-    updateSettings(nextSettings);
-    setInvoice(newInvoice(nextSettings));
-    showToast(
-      `Saved invoice ${invoice.meta.invoiceNo}. Next: ${String(nextNum).padStart(
-        nextSettings.invoicePadding,
-        "0",
-      )}.`,
-    );
+
+    const payload = { ...invoice };
+    if (!payload.createdAt) {
+      payload.createdAt = Date.now();
+    }
+
+    if (isEditing && editId) {
+      const { _id, _creationTime, ...updatePayload } = payload;
+      await updateInvoiceMutation({ id: editId, invoice: updatePayload });
+      showToast(`Updated invoice ${invoice.meta.invoiceNo}.`);
+    } else {
+      const { _id, _creationTime, ...insertPayload } = payload;
+      await saveInvoiceMutation({ invoice: insertPayload });
+      
+      const nextNum = settings.nextInvoiceNumber + 1;
+      const nextSettings = { ...settings, nextInvoiceNumber: nextNum };
+      updateSettings(nextSettings);
+      setInvoice(newInvoice(nextSettings));
+      
+      showToast(
+        `Saved invoice ${invoice.meta.invoiceNo}. Next: ${String(nextNum).padStart(
+          nextSettings.invoicePadding,
+          "0",
+        )}.`
+      );
+    }
+    
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function handleNew() {
     if (!settings) return;
+    router.replace("/");
     setInvoice(newInvoice(settings));
+    setIsEditing(false);
     showToast("New blank invoice.");
   }
 
@@ -114,7 +165,7 @@ export default function HomePage() {
               onClick={handleSave}
               className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700"
             >
-              Save to History
+              {isEditing ? "Update Invoice" : "Save to History"}
             </button>
             <button
               onClick={handlePrint}
@@ -164,5 +215,13 @@ export default function HomePage() {
         />
       )}
     </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-slate-500">Loading App...</div>}>
+      <MainApp />
+    </Suspense>
   );
 }

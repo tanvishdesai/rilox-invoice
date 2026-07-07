@@ -1,0 +1,77 @@
+{
+  "settings": {
+    "seller": {
+      "name": "MARUT ENTERPRISE",
+      "brand": "ZAPPY",
+      "addressLines": "11/a, F.F., B. Jadav Chambers,\nNr Income Tax Office, Ahmedabad, Ahmedabad",
+      "gstin": "24AAJPU2978E1ZD",
+      "stateName": "Gujarat",
+      "stateCode": "24",
+      "declaration": "We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct."
+    },
+    "bank": {
+      "holder": "MARUT ENTERPRISE",
+      "bankName": "SOUTH INDIAN BANK",
+      "accountNo": "0179 0730 0001 0891",
+      "ifsc": "SIBL0000179",
+      "branch": "ASHRAM ROAD"
+    },
+    "upi": {
+      "id": "",
+      "payeeName": "MARUT ENTERPRISE"
+    },
+    "nextInvoiceNumber": 7,
+    "invoicePadding": 2
+  },
+  "invoice": {
+    "meta": {
+      "invoiceNo": "06",
+      "invoiceDate": "2026-07-06",
+      "modeOfPayment": "GPay (Rs. 2000 paid, Rs. 43000 pending)",
+      "deliveryNote": "",
+      "referenceNo": "",
+      "buyersOrderNo": "",
+      "buyersOrderDate": "",
+      "dispatchDocNo": "",
+      "dispatchedThrough": "",
+      "destination": "",
+      "ewayBillNo": ""
+    },
+    "taxMode": "intra",
+    "gstRate": 5,
+    "consigneeSameAsBuyer": true,
+    "buyer": {
+      "name": "CHAUHAN ADIL",
+      "addressLines": "S/O: Ahemadbhai,\n570/2, pasa vara ni chali sarkari choro,\nNr. roji cinema, sarangpur,\nVTC: Ahmedabad City, PO: Ahmedabad G.P,\nDistrict: Ahmedabad, Gujarat - 380001\nMobile: 8866207055",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "consignee": {
+      "name": "",
+      "addressLines": "",
+      "gstin": "",
+      "stateName": "Gujarat",
+      "stateCode": "24"
+    },
+    "items": [
+      {
+        "id": "item-adil-06",
+        "description": "ZAPPY SPARKIE",
+        "hsn": "",
+        "quantity": 1,
+        "rate": 42857.14,
+        "per": "pcs",
+        "chassisNo": "",
+        "motorNo": "",
+        "controllerNo": "",
+        "batteryNo": "",
+        "chargerNo": "",
+        "batterySpec": "",
+        "chargerSpec": "",
+        "warranty": ""
+      }
+    ],
+    "notes": "Paid: 2000, Pending: 43000"
+  }
+}

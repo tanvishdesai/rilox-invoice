@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import type { AppSettings } from "@/lib/types";
-import { buildBackup, restoreBackup, type BackupBundle } from "@/lib/storage";
 
 const inputCls =
   "w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100";
@@ -40,34 +39,6 @@ export function SettingsPanel({
 
   function set<K extends keyof AppSettings>(key: K, value: AppSettings[K]) {
     onChange({ ...settings, [key]: value });
-  }
-
-  function exportBackup() {
-    const bundle = buildBackup();
-    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `rilox-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function importBackup(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const bundle = JSON.parse(String(reader.result)) as BackupBundle;
-        restoreBackup(bundle);
-        alert("Backup restored. Reloading…");
-        window.location.reload();
-      } catch (err) {
-        alert("Could not restore: " + (err as Error).message);
-      }
-    };
-    reader.readAsText(file);
   }
 
   return (
@@ -151,27 +122,6 @@ export function SettingsPanel({
             </p>
           </fieldset>
 
-          <fieldset className="rounded-xl border border-slate-200 bg-white p-4">
-            <legend className="px-1 text-xs font-bold uppercase text-slate-500">Backup</legend>
-            <p className="mb-3 text-xs text-slate-500">
-              Invoice history is stored in this browser. Export regularly to keep a safe copy.
-            </p>
-            <div className="flex gap-2">
-              <button
-                onClick={exportBackup}
-                className="flex-1 rounded-lg bg-slate-800 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700"
-              >
-                Export backup
-              </button>
-              <button
-                onClick={() => fileRef.current?.click()}
-                className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-              >
-                Import backup
-              </button>
-              <input ref={fileRef} type="file" accept="application/json" hidden onChange={importBackup} />
-            </div>
-          </fieldset>
         </div>
       </div>
     </div>
